@@ -17,7 +17,7 @@ Here's an example of what the boot line would look like, adding the
 noauto and copy2ram cheatcodes to a standard PorteuX boot option
 (which already has some other cheatcodes by default):
 
-    APPEND initrd=initrd.xz changes=/porteux/ noauto copy2ram
+    APPEND initrd=initrd.zst changes=/porteux/ noauto copy2ram
 
 These cheatcodes can also be added to the APPEND line of your
 /boot/syslinux/porteux.cfg entries (or other bootloader config files)
