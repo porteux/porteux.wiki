@@ -472,4 +472,4 @@ rootcopy=LABEL:YourLabelName/path/to_folder/with_files
 The cheatcodes listed above are those that are unique to PorteuX.
 There are literally hundreds of other kernel boot parameters
 that can be used.  For more information on these parameters visit:
-http://www.kernel.org/doc/Documentation/kernel-parameters.txt
+[https://docs.kernel.org/admin-guide/kernel-parameters.html](https://docs.kernel.org/admin-guide/kernel-parameters.html)
