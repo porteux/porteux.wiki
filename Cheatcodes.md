@@ -82,7 +82,7 @@ The only disadvantage is that the session is not saved in
 cases where you experience a freeze or power interrupt.
        
 
-**NOTE: this is the default option.
+**NOTE: this is the default option.<br>
 NOTE: while you are running a session with ```changes=EXIT:```, you
 can use the '/opt/porteux-scripts/dump-session' command to move
 all of your changes from RAM to your storage media, reducing
