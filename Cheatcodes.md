@@ -108,10 +108,10 @@ in to a graphical interface).
 Use semicolons ( ; ) as command separators with no spaces.
 
 If you need to use spaces in the command line, replace them
-with '~'. For example, ```cliexec=echo~Shutting~power;poweroff```
+with '~'. For example, `cliexec=echo~Shutting~power;poweroff`
 will echo your text with spaces instead of '~'.
 
-**NOTE: to start graphical applications please use ```guiexec=```
+**NOTE: to start graphical applications please use `guiexec=`
 cheatcode instead.**
 
 ### copy2ram
