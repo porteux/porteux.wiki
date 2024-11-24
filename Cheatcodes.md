@@ -70,7 +70,7 @@ changes=EXIT:/path/
 changes=EXIT:/path/file.dat
 ```
 
-Same as above, but all changes made in PorteuX are kept in
+By using `EXIT:` all changes made in PorteuX are kept in
 memory until you reboot/shutdown. Your RAM works as a buffer,
 which gets dumped into the specified path only when the
 session is finished.
@@ -237,7 +237,7 @@ Every disk needs to be mounted manually in order to access it.
 ### nobluetooth
 
 Do not enable bluetooth daemon at boot. If you want to manually
-enable it after boot, run as root: sh /etc/rc.d/rc.bluetooth start
+enable it after boot, run as `root: sh /etc/rc.d/rc.bluetooth start`
 
 ### nocd
 
@@ -265,7 +265,6 @@ not copied to RAM.  Multiple modules can be listed, but they must
 be separated by semicolons, with no spaces.
 
 Example: ```noload=lxde;devel``` 
-modules with a name containing t
 
 ### nologin
 
@@ -419,7 +418,8 @@ containing the appropriate graphics driver stored in your
 /porteux/optional/ directory. The driver module is available in
 the PorteuX App Store. If you want to compile your own driver,
 please note that the module's name must contain nvidia-[number],
-where [number] is the number of the driver version.
+where [number] is the number of the driver version (for example
+`08-nvidia-560.35.03-k.6.11.4-porteux-x86_64.xzm`).
 
 ### volume
 
