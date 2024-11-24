@@ -286,7 +286,7 @@ recommended that you only use this cheatcode in "Always
 Fresh" mode. If you've ignored this advice and need to
 recover your network connection, please run the following:
 ```
-chmod -x /etc/rc.d/rc.inet1 /etc/rc.d/rc.networkmanager
+chmod +x /etc/rc.d/rc.inet1 /etc/rc.d/rc.networkmanager
 sed -i 's/Hidden=true//g' /etc/xdg/autostart/nm-applet.desktop
 ```
 
