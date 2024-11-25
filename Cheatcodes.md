@@ -270,12 +270,6 @@ Example: ```noload=lxde;devel```
 
 Do not auto login after the desktop environment is loaded.
 
-### nomagic
-
-Do not bind "magic folders" during boot time. Useful when
-something went wrong with your PorteuX configuration and you
-want to boot into true 'Always Fresh' mode.
-
 ### nonetwork
 
 This boot parameter will prevent PorteuX from automatically
@@ -293,9 +287,8 @@ sed -i 's/Hidden=true//g' /etc/xdg/autostart/nm-applet.desktop
 ### norootcopy
 
 Do not copy files from your rootcopy directory at boot-up.
-Like the ```nomagic``` cheatcode, this is useful if something went
-wrong with your PorteuX configuration and you want to boot into
-true 'Always Fresh' mode.
+Useful if something went wrong with your PorteuX configuration
+and you want to boot without loading any file from rootcopy.
 
 ### noswap
 
