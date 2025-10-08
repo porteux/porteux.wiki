@@ -230,8 +230,8 @@ Example:
 
 This cheatcode will allow you to customize your filesystem
 mount options.  By default, the mount options for all
-filesystems in PorteuX are: "noatime,nodiratime,suid,dev,exec,async".
-Each option must be separated with a comma "," with no spaces
+filesystems in PorteuX are: `noatime,nodiratime,suid,dev,exec,async`.
+Each option must be separated with a comma `,` with no spaces
 between any characters.
 
 Example: ```mopt=realtime,sync,users,nosuid,noexec```
@@ -258,7 +258,7 @@ Do not discover any hard drives during startup.
 
 Disable specified hardware autodetection in the case of
 hangups. None of your hardware will be detected, and you'll
-have to use the "modprobe" command after logging in to
+have to use the `modprobe` command after logging in to
 text mode and load all needed drivers manually.
 
 ### noload
@@ -283,9 +283,9 @@ This boot parameter will prevent PorteuX from automatically
 establishing a network connection on start-up.
 Note that this cheatcode makes some modifications to
 your system which must be manually restored, so it is
-recommended that you only use this cheatcode in "Always
-Fresh" mode. If you've ignored this advice and need to
-recover your network connection, please run the following:
+recommended that you only use this cheatcode in 'Always Fresh'
+mode. If you've ignored this advice and need to recover your
+network connection, please run the following:
 ```
 chmod +x /etc/rc.d/rc.inet1 /etc/rc.d/rc.networkmanager
 sed -i 's/Hidden=true//g' /etc/xdg/autostart/nm-applet.desktop
