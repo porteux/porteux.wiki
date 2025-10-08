@@ -169,7 +169,7 @@ when it's mounted. A log file will be shown after boot.
 **NOTE: on some systems, you will need to use the ```delay=```
 cheatcode in order to allow your devices to settle up.**
 
-### nofscklog
+### fscknolog
 
 Same as above but the log file won't be shown after boot.
 
