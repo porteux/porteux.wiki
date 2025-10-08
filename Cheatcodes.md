@@ -244,7 +244,7 @@ Every disk needs to be mounted manually in order to access it.
 ### nobluetooth
 
 Do not enable bluetooth daemon at boot. If you want to manually
-enable it after boot, run as `root: sh /etc/rc.d/rc.bluetooth start`
+enable it after boot, run as root: `sh /etc/rc.d/rc.bluetooth start`
 
 ### nocd
 
