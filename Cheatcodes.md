@@ -55,7 +55,7 @@ device and will store changes to it.
 Example: ```changes=/path/file.dat```
 
 If you use a directory, PorteuX will save changes to it (it
-will make a 'changes' subdirectory there). This should only
+will make a `changes` subdirectory there). This should only
 be used for linux filesystems, if changes need to be saved to
 a FAT or NTFS partition, a savefile container has to be used.
 Example: ```changes=/path/```
@@ -80,11 +80,10 @@ It reduces the number of read/write cycles, which should
 extend the lifespan of the storage device.
 The only disadvantage is that the session is not saved in
 cases where you experience a freeze or power interrupt.
-       
 
 **NOTE: this is the default option.<br>
 NOTE: while you are running a session with ```changes=EXIT:```, you
-can use the '/opt/porteux-scripts/dump-session' command to move
+can use the `/opt/porteux-scripts/dump-session` command to move
 all of your changes from RAM to your storage media, reducing
 the risk of data loss and freeing up your RAM.**
 
@@ -105,14 +104,16 @@ Example: ```changes=/path/file.dat changes-ro```
 
 Execute specified command(s) in runlevel 3 (before logging
 in to a graphical interface).
-Use semicolons ( ; ) as command separators with no spaces.
+
+Use semicolons (`;`) as command separators with no spaces.
 
 If you need to use spaces in the command line, replace them
-with '\~'. For example, ```cliexec=echo~Shutting~power;poweroff```
-will echo your text with spaces instead of '\~'.
+with `~`.
 
 **NOTE: to start graphical applications please use ```guiexec=```
 cheatcode instead.**
+
+Example (to echo your text with spaces instead of `~`): ```cliexec=echo~Shutting~power;poweroff```
 
 ### copy2ram
 
@@ -158,8 +159,6 @@ from the 'linux-testing' folder placed on the second partition.
 ```from=/mnt/sda1/porteux-test.iso``` will attempt to load the PorteuX
 data from ```porteux-test.iso```.
 
-
-
 ### fsck
 
 Enables a filesystem check for ext(2,3,4), FAT and NTFS
@@ -170,7 +169,7 @@ when it's mounted. A log file will be shown after boot.
 **NOTE: on some systems, you will need to use the ```delay=```
 cheatcode in order to allow your devices to settle up.**
 
-### fscknolog
+### nofscklog
 
 Same as above but the log file won't be shown after boot.
 
@@ -202,10 +201,10 @@ settings may overwrite this cheatcode. Also, it will not work in
 Wayland sessions.**
 
 Example (to set the American keyboard layout with accent support):
-```kmap=us:alt-intl```
+```kmap=us:alt-intl```\
 Example (to set the Arabic keyboard layout as default with
 possibility of switching to American):
-```kmap=ara,us```
+```kmap=ara,us```\
 Example (to set Polish keyboard layout with `qwertz` as a variant):
 ```kmap=pl:qwertz```
 
@@ -221,9 +220,11 @@ Example: ```load=gimp;inkscape;firefox```
 
 Lets you specify the name of the user (could be also 'root')
 which will be autologged into the desktop environment session.
+If username is not provided or doesn't exist, then booting stops on
+the login manager screen.
 
-Example: ```login=user_name```
-If username is not provided or doesn't exist, then booting stops on the login manager screen.
+Example:
+```login=myUsername```
 
 ### mopt
 
