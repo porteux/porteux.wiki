@@ -126,8 +126,8 @@ to RAM - see the ```rammod``` description below.**
 ### delay
 
 To be used for devices which need extra time to settle up.
-Example: ```delay=5``` will cause a 5 second delay before PorteuX
-starts wthe boot process
+Example (to delay 5 seconds before PorteuX starts the boot process):
+```delay=5```
 
 ### extramod
 
@@ -145,6 +145,11 @@ extramod=/mnt/sdb3/porteux-modules;/mnt/sdc4/inkscape_modules
 ### from
 
 Loads PorteuX from the specified partition, folder or ISO file.
+
+**NOTE: if the destination partition is not provided with this
+cheatcode, the booting script will search through all available
+devices for your data.**
+
 Examples:
 ```from=/mnt/sdb2``` will attempt to load unpacked PorteuX ISO from
 the second partition on your second drive.
@@ -153,9 +158,7 @@ from the 'linux-testing' folder placed on the second partition.
 ```from=/mnt/sda1/porteux-test.iso``` will attempt to load the PorteuX
 data from ```porteux-test.iso```.
 
-**NOTE: if the destination partition is not provided with this
-cheatcode, the booting script will search through all available
-devices for your data.**
+
 
 ### fsck
 
@@ -176,38 +179,41 @@ Same as above but the log file won't be shown after boot.
 Execute specified command(s) in runlevel 4, when the graphical
 interface is loaded; unlike ```cliexec``` this cheatcode can be
 used to start graphical applications.
-Use semicolons ( ; ) as command separators with no spaces.
-Example: ```guiexec=firefox;pidgin```
 
-If you need to use spaces in the command line, replace them
-with '\~'.
+Use semicolons (`;`) as command separators with no spaces. If you
+need to use spaces in the command line, replace them with `~`.
 
-Example: ```guiexec=firefox~kernel.org``` will open the firefox
-browser on the 'kernel.org' website.
+Example (to open the Firefox and Pidgin):
+```guiexec=firefox;pidgin```
+
+Example (to open the Firefox browser on the `kernel.org` website):
+```guiexec=firefox~kernel.org```
 
 ### kmap
 
 Specifies the preferred keyboard layout for Xorg sessions of any
 desktop environment. A full list of supported layouts can be found
-in the /etc/X11/xkb/symbols folder. Up to 3 layouts are supported.
-Example: ```kmap=ara,us``` will set the Arabic keyboard layout at
-startup. ```kmap=ara,us``` will keep Arabic layout as default
-with possibility of switching to 'us' by ```alt+shift``` key
-combination.
+in the `/etc/X11/xkb/symbols` folder. Up to 3 layouts are supported.
+
 Keyboard layout variants are also supported.
 
 **NOTE: changing the keyboard layout using the desktop environment
 settings may overwrite this cheatcode. Also, it will not work in
 Wayland sessions.**
 
-Example (to set Polish keyboard layout with 'qwertz' as a variant):
+Example (to set the American keyboard layout with accent support):
+```kmap=us:alt-intl```
+Example (to set the Arabic keyboard layout as default with
+possibility of switching to American):
+```kmap=ara,us```
+Example (to set Polish keyboard layout with `qwertz` as a variant):
 ```kmap=pl:qwertz```
 
 ### load
 
 Load optional modules from /optional directory on the booting
-media that contain the strings specified. Additional modules can be listed, separated
-by semicolons, without spaces.
+media that contain the strings specified. Additional modules can be listed,
+separated by semicolons, without spaces.
 
 Example: ```load=gimp;inkscape;firefox```
 
@@ -295,7 +301,7 @@ and you want to boot without loading any file from rootcopy.
 Prevents the automatic use of an existing swap partition.
 By default, PorteuX searches your attached drives for
 partitions that are formatted as swap, and will mount them
-for use within PorteuX. The ```noswap``` cheatcode disables
+for use within PorteuX. This ```noswap``` cheatcode disables
 this behaviour.
 
 ### ramsize
@@ -341,7 +347,8 @@ Copy files from specified directory directly to the live
 filesystem. This directory will be used instead of the
 traditional /porteux/rootcopy.
 
-Example: ```rootcopy=/mnt/sda5/porteux-files```
+Example:
+```rootcopy=/mnt/sda5/porteux-files```
        
 ### rootmount
 
@@ -357,35 +364,11 @@ PorteuX editions on one disk/disc.
 
 Example: ```cfgfile=porteux-usb.cfg```
 
-### storage
-
-This cheatcode takes action only when used together with the
-```pxe``` cheatcode. It tells the server to store persistent
-changes from the clients in a specified folder. Changes must
-be saved on a real and writeable filesystem (will not work with
-aufs).
-
-Examples:
-```
-storage=/path/folder
-storage=/path/file.dat
-```
-
-Separate folders for each client will be created with the name
-```/path/folder/client-xxxx``` where xxxx is the last 4 characters
-of the clients' NIC MAC address.
-This cheatcode should be used on the server side.
-
-Example: ```storage=/mnt/sda3/pxe-clients```
-
 ### timezone
 
-Tell PorteuX the correct timezone for your location.  By default,
-this assumes that your hardware clock is set to localtime.  To use
-a timezone with a hardware clock set to UTC time instead, also
-add the ```utc``` cheatcode.
-A full listing of available timezones can be found in the file
-```/usr/sbin/timeconfig.```
+Tell PorteuX the correct timezone for your location.
+A full listing of available timezones can be found in
+```/usr/share/zoneinfo/```.
 
 Examples:
 ```
@@ -396,23 +379,28 @@ timezone=Factory
 ### utc
 
 Tell PorteuX that your hardware clock is set to UTC time and
-not to localtime.  Most computers that have Windows installed on
-them use localtime instead of UTC time, but many UNIX machines
-use UTC instead.  This cheatcode is normally used together with
+not to localtime. Most computers that have Windows installed
+use localtime instead of UTC time, but many UNIX machines use
+UTC instead. This cheatcode is normally used together with
 the ```timezone``` cheatcode.
 
-Example: ```timezone=Europe/Warsaw utc```
+### noupdateclock
+
+Prevents the automatic update of the hardware clock during
+boot time. By default, PorteuX updates the hardware clock
+from the internet during boot time if a timezone is specified.
+This ```noupdateclock``` cheatcode disables this behaviour.
 
 ### vga_detect
 
-Automatically detects Nvidia video cards and loads the
+Automatically detects NVIDIA video cards and loads the
 proprietary driver at startup.  You must have a module
 containing the appropriate graphics driver stored in your
 /porteux/optional/ directory. The driver module is available in
 the PorteuX App Store. If you want to compile your own driver,
 please note that the module's name must contain nvidia-[number],
-where [number] is the number of the driver version (for example
-`08-nvidia-560.35.03-k.6.11.4-porteux-x86_64.xzm`).
+where [number] is the number of the driver version. For example:
+`08-nvidia-560.35.03-k.6.11.4-porteux-x86_64.xzm`.
 
 ### volume
 
