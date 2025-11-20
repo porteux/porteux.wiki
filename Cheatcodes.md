@@ -175,7 +175,7 @@ process):
 because it's also used to delay the filesystem check ('fsck'),
 and this check requires partitions to be unmounted.**
 
-### extramod=/path/folder_with_modules
+### extramod=/path
 
 Let you load modules from one or more external folders located
 outside the '/porteux' directory. Multiple folders can be specified,
@@ -425,7 +425,7 @@ Examples:
     rammod=001;002;004;firefox
     extramod=/mnt/sdb3/porteux/gimp rammod=001;002;gimp
 
-### rootcopy=/path/to_folder_with_files
+### rootcopy=/path
 
 Copy files from the specified directory directly to the live
 filesystem. This directory will be used instead of the
