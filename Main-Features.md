@@ -1,4 +1,4 @@
-PorteuX is unique in many ways — it's not just a repackaging of programs on top of a big distro. Here are some of the highlights PorteuX has to offer:
+PorteuX is unique in many ways — it's not just a repackaging of programs on top of Slackware. Here are some of the highlights PorteuX has to offer:
 
 1. **Lightweight and slim**: The ISOs are small (~600 MB), including the most recent kernel and desktop environments (Cinnamon, COSMIC, GNOME, KDE, LXDE, LXQt, MATE, and Xfce). The after-boot RAM consumption is also optimized.
 
