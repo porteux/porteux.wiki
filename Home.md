@@ -2,6 +2,6 @@ Welcome to the Porteux wiki
 
 [Cheatcodes](https://github.com/porteux/porteux/wiki/Cheatcodes)
 
-Scripts documentation (WIP)
+[Main features](https://github.com/porteux/porteux/wiki/Main-Features)
 
-Main features (WIP)
+Scripts documentation (WIP)
