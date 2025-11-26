@@ -1,10 +1,10 @@
-PorteuX is unique in many ways — it's not just a repackaging of programs on top of Slackware. Here are some of the highlights PorteuX has to offer:
+PorteuX is unique in many ways; not just a repackaging of programs on top of Slackware. Here are some of the highlights PorteuX has to offer:
 
 1. **Lightweight and slim**: The ISOs are small (~600 MB), including the most recent kernel and desktop environments (Cinnamon, COSMIC, GNOME, KDE, LXDE, LXQt, MATE, and Xfce). The after-boot RAM consumption is also optimized.
 
 2. **Lightning fast**: It runs in live session and uses zstd compression, among many other optimizations, making it able to boot up in [3 seconds](https://www.youtube.com/watch?v=DJd38Nch6rQ). It's hard to find an experience as snappy as PorteuX. Even Clear Linux (RIP) or CachyOS can't keep up in benchmarks like Geekbench, Speedometer, and Unigine Superposition, to name just a few.
 
-3. **Modular**: It's composed of just five main modules (`000-kernel`, `001-core`, `002-gui`, `002-xtra` and `003-desktopEnvironment`). It means you can try a different desktop environment by simply changing one file, and the system will remain clean -- no contamination from other desktop environment files or toolkits. You can also remove all modules except the kernel and core for a terminal-only experience with internet access.
+3. **Modular**: It's composed of just five main modules (`000-kernel`, `001-core`, `002-gui`, `002-xtra` and `003-desktopEnvironment`). It means you can try a different desktop environment by simply changing one file, and the system will remain clean; no contamination from other desktop environment files or toolkits. You can also remove all modules except the kernel and core for a terminal-only experience with internet access.
 
 4. **Download and load modules instantaneously**: Additional modules can be downloaded from PorteuX App Store, and thanks to their design, you can load or unload an application module in literally less than a second.
 
