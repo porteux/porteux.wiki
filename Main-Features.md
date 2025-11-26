@@ -16,7 +16,7 @@ PorteuX is unique in many ways; not just a repackaging of programs on top of Sla
 
 8. **Comprehensive multimedia support**: PorteuX can open basically any multimedia file out of the box and will automatically enable hardware acceleration if your machine supports it.
 
-9. **Vulkan out of the box**: Enabling OpenCL is also very simple, as described in the README on Github page. There's even a devel module that makes building things easy.
+9. **Vulkan out of the box**: Enabling OpenCL is also very simple, as described in the README on Github page. There's even a developer module that makes building things easy.
 
 10. **Open-source and free**: No ads, no pop-ups, no telemetry, no bullshit. You can easily build it from scratch!
 
