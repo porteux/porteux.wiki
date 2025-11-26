@@ -8,9 +8,9 @@ PorteuX is unique in many ways; not just a repackaging of programs on top of Sla
 
 4. **Download and load modules instantaneously**: Additional modules can be downloaded from PorteuX App Store, and thanks to their design, you can load or unload an application module in literally less than a second.
 
-5. **Reversible updates**: Thanks to its modular nature, reverting an update is as simple as moving or renaming the current modules and copying in the older versions. It's that easy!
+5. **Reversible updates**: Thanks to its modular nature, reverting an update is as simple as moving or renaming the current modules and copying in the older versions.
 
-6. **Immutable by design**: Since these modules are read-only, the system can be made immutable if desired, improving privacy and being malware-proof. However, if you want, there are several ways to save your sessions: automatic saving, a .dat container, module saving, or scripted copies.
+6. **Immutable by design**: Since these modules are read-only, the system can be made immutable if desired, improving privacy, being malware-proof and keeping the system always fresh. However, if you want, there are several ways to save your sessions: automatic saving, a .dat container, module saving, or scripted copies.
 
 7. **Portable**: There's no installation process, so you can simply copy the ISO content to any storage unit (including but not limited to USB sticks) and plug it into any computer. Your system and settings will be right there, running without needing any additional setup. It's truly plug and play. For better performance though it's recommended to use it on an NVMe.
 
