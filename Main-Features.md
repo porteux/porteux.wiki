@@ -22,7 +22,7 @@ PorteuX is unique in many ways; not just a repackaging of programs on top of Sla
 
 11. **Short release cycles**: PorteuX is released every 2 months, so users can enjoy the latest security updates and new features.
 
-12. **Bleeding edge**: Unlike some lightweight distros that ship ancient kernels and packages (sometimes not even a proper desktop environment), PorteuX delivers what's most recent on Linux.
+12. **Bleeding edge**: Unlike some lightweight distros that ship ancient kernels and packages (sometimes not even a proper desktop environment), PorteuX delivers what's most recent on Linux in a pleasant experience.
 
 13. **Versatile and powerful**: Thanks to its unique [cheatcodes](https://github.com/porteux/porteux/wiki/Cheatcodes), PorteuX allows you to easily enable/disable or modify specific features, start it from a specific location, load additional modules, and much more.
 
