@@ -12,7 +12,7 @@ PorteuX is unique in many ways; not just a repackaging of programs on top of Sla
 
 6. **Immutable by design**: Since these modules are read-only, the system can be made immutable if desired, improving privacy, being malware-proof and keeping the system always fresh. However, if you want, there are several ways to save your sessions: automatic saving, a .dat container, module saving, or scripted copies.
 
-7. **Portable**: There's no installation process, so you can simply copy the ISO content to any storage unit (including but not limited to USB sticks) and plug it into any computer. Your system and settings will be right there, running without needing any additional setup. It's truly plug and play. For better performance though it's recommended to use it on an NVMe.
+7. **Portable**: There's no installation process, so you can simply copy the ISO content to any storage unit (including but not limited to USB sticks) and plug it into any computer. Your system and settings will be right there, without needing any additional setup. It's truly plug and play. For better performance though it's recommended to use it on an NVMe.
 
 8. **Comprehensive multimedia support**: PorteuX can open basically any multimedia file out of the box and will automatically enable hardware acceleration if your machine supports it.
 
