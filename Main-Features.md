@@ -6,11 +6,11 @@ PorteuX is unique in many ways; not just a repackaging of programs on top of Sla
 
 3. **Modular**: It's composed of just five main modules (`000-kernel`, `001-core`, `002-gui`, `002-xtra` and `003-desktopEnvironment`). It means you can try a different desktop environment by simply changing one file, and the system will remain clean; no contamination from other desktop environment files or toolkits. You can also remove all modules except the kernel and core for a terminal-only experience with internet access.
 
-4. **Download and load modules instantaneously**: Additional modules can be downloaded from PorteuX App Store, and thanks to their design, you can load or unload an application module in literally less than a second.
+4. **Immutable by design**: Since these modules are read-only, the system can be made immutable if desired, improving privacy, being malware-proof and keeping the system always fresh. However, if you want, there are several ways to save your sessions: automatic saving, a .dat container, module saving, or scripted copies.
 
-5. **Reversible updates**: Thanks to its modular nature, reverting an update is as simple as moving or renaming the current modules and copying in the older versions.
+5. **Download and load modules instantaneously**: Additional modules can be downloaded from PorteuX App Store, and thanks to their design, you can load or unload an application module in literally less than a second.
 
-6. **Immutable by design**: Since these modules are read-only, the system can be made immutable if desired, improving privacy, being malware-proof and keeping the system always fresh. However, if you want, there are several ways to save your sessions: automatic saving, a .dat container, module saving, or scripted copies.
+6. **Reversible updates**: Thanks to its modular nature, reverting an update is as simple as moving or renaming the current modules and copying in the older versions.
 
 7. **Portable**: There's no installation process, so you can simply copy the ISO content to any storage unit (including but not limited to USB sticks) and plug it into any computer. Your system and settings will be right there, without needing any additional setup. It's truly plug and play. For better performance though it's recommended to use it on a SSD or NVMe.
 
