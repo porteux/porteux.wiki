@@ -372,6 +372,14 @@ Do not copy files from your rootcopy directory at boot-up.
 Useful if something has gone wrong with your PorteuX configuration
 and you want to boot without loading any file from rootcopy.
 
+### norootmount
+
+Copy files from rootcopy instead of mounting them. By default
+rootcopy is mounted (faster boot time and less RAM), except when
+the partition is not POSIX compliant or 'copy2ram' is used.
+When mounted, files changed in the live system and saved to
+changes take priority over rootcopy.
+
 ### noswap
 
 Prevent the automatic use of an existing swap partition.
@@ -434,12 +442,6 @@ traditional '/porteux/rootcopy'.
 Example:
 
     rootcopy=/mnt/sda5/porteux-files
-
-### rootmount
-
-Instead of copying files from rootcopy, it mounts them.
-The advantages are faster boot time and less RAM. It's only
-supported on POSIX filesystems and when 'copy2ram' is disabled.
 
 ### timezone=region/zone
 
