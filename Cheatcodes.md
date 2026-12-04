@@ -13,31 +13,31 @@ the desired cheatcode from the list in the next section of this document.
 If you want to save a cheatcode so it loads automatically each time
 you boot PorteuX, you can edit one of the porteux.cfg files. For
 cheatcodes related to the boot profile (e.g. Graphics Mode, Always Fresh,
-etc), like 'changes=', edit '/boot/syslinux/porteux.cfg' and add
+etc), like 'changes=', edit '/boot/porteux/porteux.cfg' and add
 them at the end of the 'APPEND' line in the desired boot profile section.
 For cheatcodes that will apply to all boot profiles,
 '/porteux/porteux.cfg' can be more convenient.
 
 Here's an example for adding the 'noauto' and 'volume=30' cheatcodes to
-'Graphics Mode' boot profile in '/boot/syslinux/porteux.cfg' (that has
+'Graphics Mode' boot profile in '/boot/porteux/porteux.cfg' (that has
 another cheatcode by default):
 
     APPEND changes=EXIT:/porteux noauto volume=30
 
 **NOTE: the following cheatcodes will be ignored when placed in
-'/porteux/porteux.cfg' because they affect how PorteuX storage
-media is detected and mounted: 'cfgfile=', 'delay=', 'from=',
-'mopt=', 'fsck'.**
+'/porteux/porteux.cfg' because they are evaluated before PorteuX
+storage media is detected and mounted: 'bootlog', 'cfgfile=', 'debug',
+'delay=', 'from=', 'fsck', 'fscknolog', 'mopt=', 'nocd', 'nohd'.**
 
 **NOTE: for all other cheatcodes that appear in multiple places, PorteuX
 uses the following priority list (from higher to lower):**
 
 1. /porteux/porteux.cfg
 2. manual boot command line edit
-3. /boot/syslinux/porteux.cfg
+3. /boot/porteux/porteux.cfg
 
 **NOTE: cheatcodes are sometimes listed in the next section in single
-quotes (e.g. 'example=some_value') for clarity in the documentation.
+quotes (e.g. 'example=value') for clarity in the documentation.
 When entering these cheatcodes, do not include the quote marks.**
 
 **NOTE: if you're looking for generic boot parameters that apply to all
@@ -46,14 +46,23 @@ https://docs.kernel.org/admin-guide/kernel-parameters.html**
 
 ---------------------------------------
 
-### base_only
+### baseonly
 
 Prevent the system from loading any modules at startup other
 than default ones found in '/porteux/base'. This is useful in
 debugging to see if problems you are having are associated with
 a module you've added to the system.
 
-### cfgfile
+### bootlog
+
+Log everything the initrd prints during boot to a file while
+still showing it on screen. This is useful for reporting boot
+problems that scroll off the screen too fast to read.
+
+The log is available in the running system at
+'/mnt/live/var/log/livedbg-verbose.log'.
+
+### cfgfile=file.cfg
 
 Specify the configuration file that PorteuX will search for.
 This is useful when you want to store several PorteuX editions
@@ -149,6 +158,10 @@ with '~'.
 **NOTE: to start graphical applications please use 'guiexec='
 cheatcode instead.**
 
+**NOTE: the boot process waits for the commands to finish. To
+start something that keeps running (e.g. a server), send it
+to the background by appending '~&'.**
+
 Example (to echo your text with spaces instead of '~'):
 
     cliexec=echo~Shutting~power;poweroff
@@ -161,6 +174,16 @@ a bit but speeds up the PorteuX experience.
 
 **NOTE: You can use 'rammod' cheatcode to selectively load
 modules to RAM - see the 'rammod' description below.**
+
+**NOTE: the boot media can only be removed after boot when all
+modules were copied (no 'rammod'), no 'changes=' path points
+to it and PorteuX was not started from an ISO file.**
+
+### debug
+
+Open a shell inside the initrd before PorteuX data is searched
+for, so the boot environment can be inspected. Press Ctrl+D to
+continue booting normally. Only useful for developers.
 
 ### delay=value
 
@@ -214,7 +237,7 @@ mounted.**
 
 ### fsck
 
-Enable a filesystem check for ext(2,3,4), FAT and NTFS
+Enable a filesystem check for ext(2,3,4), FAT, exFAT and NTFS
 partitions during boot time before anything is mounted.
 XFS does not need fsck as a check is performed automatically
 when it's mounted. A log file will be shown after boot.
@@ -275,8 +298,10 @@ Example (to set Polish keyboard layout with 'qwertz' as a variant):
 ### load=module
 
 Load optional modules from '/porteux/optional' directory on the
-boot media that contain the strings specified. Additional modules
-can be listed, separated by semicolons without spaces.
+boot media whose path contains the strings specified. Additional
+modules can be listed, separated by semicolons without spaces.
+Each string is a regular expression matched against the full
+path of the module, so characters like '+' must be escaped.
 
 Example:
 
@@ -295,14 +320,14 @@ Example:
 
 ### mopt
 
-Allow you to customize your filesystem  mount options. By default,
+Allow you to customize your filesystem mount options. By default,
 the mount options for all filesystems in PorteuX are:
 'noatime,nodiratime,suid,dev,exec,async'. Each option must be
 separated by commas (',') with no spaces between any character.
 
 Example:
 
-    mopt=realtime,sync,users,nosuid,noexec
+    mopt=relatime,sync,users,nosuid,noexec
 
 **NOTE: this cheatcode is ignored if set in '/porteux/porteux.cfg'
 because it affects how PorteuX storage media is detected and
@@ -318,7 +343,7 @@ mounted manually in order to access it.
 Do not enable the Bluetooth daemon at boot. If you want to manually
 enable it after boot, run the following as root:
 
-	sh /etc/rc.d/rc.bluetooth start
+    sh /etc/rc.d/rc.bluetooth start
 
 ### nocd
 
@@ -337,12 +362,14 @@ all needed drivers manually.
 
 ### noload=module
 
-Disable loading of any modules with a name containing the text
+Disable loading of any modules with a path containing the text
 specified. This affects all the modules on the PorteuX booting
-media, including '/porteux/base' and '/porteux/modules' folders.
-It's useful with the 'copy2ram' cheatcode because any unused module
-is not copied to RAM. Multiple modules can be listed, but they must
-be separated by semicolons, with no spaces.
+media, including '/porteux/base', '/porteux/modules', '/porteux/optional'
+and 'extramod=' folders. It's useful with the 'copy2ram' cheatcode
+because any unused module is not copied to RAM. Multiple modules can
+be listed, but they must be separated by semicolons, with no spaces.
+Each string is a regular expression matched against the full path
+of the module, so 'noload=porteux' would disable everything.
 
 Example:
 
@@ -355,16 +382,11 @@ Do not auto login after the desktop environment is loaded.
 ### nonetwork
 
 Prevent PorteuX from automatically establishing a network
-connection on startup.
+connection on startup. NetworkManager is not started for this
+session only; nothing is modified on disk. To connect later,
+run the following as root:
 
-Note that this cheatcode makes system modifications that must
-be manually restored, so it is recommended that you only use
-this cheatcode in 'Always Fresh' mode. If you ignore this
-advice and need to recover your network connection, please run
-the following 2 commands as root:
-
-    chmod +x /etc/rc.d/rc.inet1 /etc/rc.d/rc.networkmanager
-    sed -i 's/Hidden=true//g' /etc/xdg/autostart/nm-applet.desktop
+    /etc/rc.d/rc.networkmanager start
 
 ### norootcopy
 
@@ -395,7 +417,7 @@ boot time. By default, PorteuX updates the hardware clock
 from the internet during boot time if a timezone is specified.
 This 'noupdateclock' cheatcode disables this behavior.
 
-### ramsize=some_value%
+### ramsize=value%
 
 Let you set a custom size for the tmpfs partition which is
 used as the root (/) of your live filesystem when changes are
@@ -447,7 +469,7 @@ Example:
 
 Set your location timezone.
 
-A full list of available timezones can be found in 
+A full list of available timezones can be found in
 '/usr/share/zoneinfo/'.
 
 Examples:
@@ -462,7 +484,7 @@ Most computers that have Windows installed use local time instead
 of UTC time, but many UNIX machines use UTC instead. This cheatcode
 is normally used together with the 'timezone' cheatcode.
 
-### vga_detect
+### vgadetect
 
 Automatically detects NVIDIA video cards and loads the
 proprietary driver at startup. You must have a module
@@ -483,7 +505,7 @@ Example:
 
     volume=10
 
-### zram
+### zram=value%
 
 Enable the use of zram, which is a compressed block device
 inside your RAM that acts as a swap partition. Zram operates
