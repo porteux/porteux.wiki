@@ -1,4 +1,4 @@
-PorteuX vs CachyOS on AMD Ryzen 7 7840HS + Radeon 780M via the Phoronix Test Suite.
+PorteuX 3.0 vs CachyOS (261123) on AMD Ryzen 7 7840HS + Radeon 780M via the Phoronix Test Suite.
 
 ![System information](images/benchmarks/01-system.svg)
 
