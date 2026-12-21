@@ -1,4 +1,4 @@
-PorteuX 3.0 vs CachyOS (261123) on AMD Ryzen 7 7840HS + Radeon 780M via the Phoronix Test Suite.
+PorteuX 3.0 vs CachyOS (261123) vs Kubuntu 26.10 on AMD Ryzen 7 7840HS + Radeon 780M via the Phoronix Test Suite.
 
 ![System information](images/benchmarks/01-system.svg)
 
@@ -66,6 +66,6 @@ PorteuX 3.0 vs CachyOS (261123) on AMD Ryzen 7 7840HS + Radeon 780M via the Phor
 
 ![Selenium - Benchmark: Speedometer 3.1 - Browser: Firefox](images/benchmarks/33-selenium-benchmark-speedometer-3-1-browser-firefox.svg)
 
-![Geometric Mean Of All Test Results - Result Composite - cachyos-porteux](images/benchmarks/34-geometric-mean-of-all-test-results-result-composite-cachyos-porteux.svg)
+![Geometric Mean Of All Test Results - Result Composite - CachyOS vs Kubuntu vs PorteuX](images/benchmarks/34-geometric-mean-of-all-test-results-result-composite-cachyos-vs-kubuntu-vs-porteux.svg)
 
 Phoronix Test Suite v10.8.6
