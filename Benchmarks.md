@@ -1,5 +1,7 @@
 PorteuX 3.0 vs CachyOS (261123) vs Kubuntu 26.10 on AMD Ryzen 7 7840HS + Radeon 780M via the Phoronix Test Suite.
 
+Update (2026-12-22): CachyOS tests were re-run after fixing an issue that prevented CachyOS from using its optimized packages.
+
 ![System information](images/benchmarks/01-system.svg)
 
 ![Results overview](images/benchmarks/02-overview.svg)
